@@ -1,4 +1,7 @@
-<?
+<?php
+	define("APP_ROOT",__DIR__);
+
+
 	if (file_exists("config/config.inc.php"))
 	  { require ("config/config.inc.php"); }
 	if (file_exists("static/cache/config/variables.inc.php"))
@@ -10,4 +13,3 @@
 	chdir($corefolder);
 
 	require("api.php");
-?>

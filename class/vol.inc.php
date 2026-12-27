@@ -58,7 +58,7 @@ class flight_class extends objet_core
 		"instru_pilote" => Array("type" => "duration"),
 		"time_simu" => Array("type" => "duration"),
 		"nb_ifr" => Array("type" => "number","placeholder"=>"0"),
-		"nb_att" => Array("type" => "number","default"=>1),
+		"nb_att" => Array("type" => "number","placeholder"=>"1" ,"default"=>1),
 		"nb_amerr" => Array("type" => "number","placeholder"=>"0"),
 	);
 
