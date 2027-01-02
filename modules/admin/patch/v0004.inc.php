@@ -1,5 +1,5 @@
 <?php
-	$q="SELECT uid,callsign FROM ".$MyOpt["tbl"]."_flight GROUP BY uid,callsign";
+	$q="SELECT uid,callsign FROM ".PREFIX_TBL."_flight GROUP BY uid,callsign";
 	$sql->Query($q);
 
 	$tabAvions=array();
@@ -14,7 +14,7 @@
 	{
 		foreach($t as $c=>$d)
 		{
-			$q="SELECT id FROM ".$MyOpt["tbl"]."_plane WHERE callsign='".$c."'";
+			$q="SELECT id FROM ".PREFIX_TBL."_plane WHERE callsign='".$c."'";
 			$res=$sql->QueryRow($q);
 		
 			if ($res["id"]>0)
@@ -22,7 +22,7 @@
 			}
 			else if ($c!="XXX")
 			{
-				$q="INSERT ".$MyOpt["tbl"]."_plane SET callsign='".strtolower($c)."', uid='".$uid."'";
+				$q="INSERT ".PREFIX_TBL."_plane SET callsign='".strtolower($c)."', uid='".$uid."'";
 				$sql->Insert($q);
 			}
 		}

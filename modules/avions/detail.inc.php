@@ -86,7 +86,7 @@
 		SUM(nb_ifr) AS nb_ifr,
 		SUM(nb_att) AS nb_att,
 		SUM(nb_amerr) AS nb_amerr
-		FROM ".$MyOpt["tbl"]."_flight
+		FROM ".PREFIX_TBL."_flight
 		WHERE uid='".$gl_uid."' AND callsign='".$avion->data["callsign"]."'";
 	$res=$sql->QueryRow($q);
 
@@ -159,7 +159,7 @@
 		SUM(nb_ifr) AS nb_ifr,
 		SUM(nb_att) AS nb_att,
 		SUM(nb_amerr) AS nb_amerr
-		FROM ".$MyOpt["tbl"]."_flight WHERE uid='".$gl_uid."' AND callsign='".$avion->data["callsign"]."' GROUP BY YEAR(dte_flight)";
+		FROM ".PREFIX_TBL."_flight WHERE uid='".$gl_uid."' AND callsign='".$avion->data["callsign"]."' GROUP BY YEAR(dte_flight)";
 	$sql->Query($q);
 	
 	$tabValeur=array();

@@ -41,7 +41,7 @@
 // ---- Delete flight
 	if (($fonc=="delete") && (is_numeric($_REQUEST["lid"])))
 	{
-		$q="DELETE FROM ".$MyOpt["tbl"]."_flight WHERE id='".$_REQUEST["lid"]."'";
+		$q="DELETE FROM ".PREFIX_TBL."_flight WHERE id='".$_REQUEST["lid"]."'";
 		$sql->Delete($q);
 	}
 
@@ -82,7 +82,7 @@
 		SUM(time_dc_night) AS time_dc_night,
 		SUM(time_cdb_night) AS time_cdb_night,
 		SUM(time_simu) AS time_simu 
-		FROM ".$MyOpt["tbl"]."_flight WHERE uid=$id";
+		FROM ".PREFIX_TBL."_flight WHERE uid=$id";
 	$res=$sql->QueryRow($query);
 
 	$tmpl_x->assign("tot_time_dc_day",AffTemps($res['time_dc_day'],"no"));
@@ -145,11 +145,11 @@ if ($theme!="phone") {
 		}
 	}
 
-	$query = "SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_flight WHERE uid=$id ";
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_flight WHERE uid=$id ";
 	$query.=$s;
 	$res=$sql->QueryRow($query);
 
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_flight WHERE uid=$id ";
+	$query = "SELECT * FROM ".PREFIX_TBL."_flight WHERE uid=$id ";
 	$query.=$s;
 	$query.="ORDER BY $order ".((($trie=="i") || ($trie=="")) ? "DESC" : "").", id DESC ";
 	//LIMIT $ts,$tl";

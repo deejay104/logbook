@@ -80,7 +80,7 @@ $id=5;
 		SUM(nb_ifr) AS nb_ifr,
 		SUM(nb_att) AS nb_att,
 		SUM(nb_amerr) AS nb_amerr
-		FROM ".$MyOpt["tbl"]."_flight
+		FROM ".PREFIX_TBL."_flight
 		WHERE uid=".$id." AND dte_flight>='".$ddeb."' AND dte_flight<='".$dfin."'";
 	$res=$sql->QueryRow($q);
 		
@@ -151,7 +151,7 @@ $id=5;
 		SUM(nb_ifr) AS nb_ifr,
 		SUM(nb_att) AS nb_att,
 		SUM(nb_amerr) AS nb_amerr
-		FROM ".$MyOpt["tbl"]."_flight
+		FROM ".PREFIX_TBL."_flight
 		WHERE uid=".$id." AND dte_flight>='".$ddeb."' AND dte_flight<='".$dfin."' GROUP BY DATE_FORMAT(dte_flight,'%Y-%m')";
 	$sql->Query($q);
 	$tabValeur=array();
@@ -221,7 +221,7 @@ $id=5;
 	$tmpl_x->assign("dte_today",date("d/m/Y"));
 	
 	$query ="SELECT SUM(time_dc_day) AS tot_dc_day, SUM(time_cdb_day) AS tot_cdb_day, SUM(time_dc_night) AS tot_dc_night, SUM(time_cdb_night) AS tot_cdb_night, SUM(time_simu) AS tot_simu ";
-	$query.="FROM ".$MyOpt["tbl"]."_flight ";
+	$query.="FROM ".PREFIX_TBL."_flight ";
 	$query.="WHERE uid='".$id."'";
 	$res=$sql->QueryRow($query);
 

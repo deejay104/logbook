@@ -42,7 +42,7 @@
 		}
 		$tps=CalcTemps($val);
 
-		$q="UPDATE ".$MyOpt["tbl"]."_flight SET ".$var."='".$tps."' WHERE id='".$id."'";
+		$q="UPDATE ".PREFIX_TBL."_flight SET ".$var."='".$tps."' WHERE id='".$id."'";
 		$sql->Update($q);
 		
 		$res["result"]="OK";
@@ -51,7 +51,7 @@
 	else if ($var=="nb_ifr")
 	{
 		$val=substr(trim($val),0,4);
-		$q="UPDATE ".$MyOpt["tbl"]."_flight SET nb_ifr='".$val."' WHERE id='".$id."'";
+		$q="UPDATE ".PREFIX_TBL."_flight SET nb_ifr='".$val."' WHERE id='".$id."'";
 		$sql->Update($q);
 		$res["result"]="OK";
 		$res["value"]=addslashes($val);
@@ -59,7 +59,7 @@
 	else if (($var=="comment") || ($var=="field_from") || ($var=="field_to"))
 	{
 		$val=substr(trim($val),0,50);
-		$q="UPDATE ".$MyOpt["tbl"]."_flight SET ".$var."='".$val."' WHERE id='".$id."'";
+		$q="UPDATE ".PREFIX_TBL."_flight SET ".$var."='".$val."' WHERE id='".$id."'";
 		$sql->Update($q);
 		$res["result"]="OK";
 		$res["value"]=addslashes($val);

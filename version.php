@@ -1,6 +1,6 @@
 <?
 
-$myrev = 26;
+$myrev = 27;
 $version = "1.0 build ".$myrev;
 
 ?>

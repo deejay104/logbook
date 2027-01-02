@@ -1,10 +1,10 @@
 <?php
 	// Save data
-	$q="UPDATE ".$MyOpt["tbl"]."_flight SET description=comment WHERE description='' OR description IS NULL";
+	$q="UPDATE ".PREFIX_TBL."_flight SET description=comment WHERE description='' OR description IS NULL";
 	$sql->Update($q);
 
 	// Find airports
-	$q="SELECT id,field_from,field_to,comment FROM ".$MyOpt["tbl"]."_flight";
+	$q="SELECT id,field_from,field_to,comment FROM ".PREFIX_TBL."_flight";
 	$sql->Query($q);
 
 	$tab=array();
@@ -23,19 +23,19 @@
         if (preg_match("/^.*\b([A-Z]{4})\s*-?\s*([A-Z]{4})[\s_]+(.*)$/",$t,$m))
         {
             $ret["data"].= "  => 1 ".$m[1]."**".$m[2].": ".$m[3]."\n";
-            $q="UPDATE ".$MyOpt["tbl"]."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[2],0,4))."', comment='".addslashes($m[3])."' WHERE id='".$i."'";
+            $q="UPDATE ".PREFIX_TBL."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[2],0,4))."', comment='".addslashes($m[3])."' WHERE id='".$i."'";
             $sql->Update($q);
         }
         else if (preg_match("/^.*\b([A-Za-z]{4})\s*-\s*([A-Za-z]{4})[\s_]+(.*)$/",$t,$m))
         {
             $ret["data"].= "  => 2 ".$m[1]."**".$m[2].": ".$m[3]."\n";
-            $q="UPDATE ".$MyOpt["tbl"]."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[2],0,4))."', comment='".addslashes($m[3])."' WHERE id='".$i."'";
+            $q="UPDATE ".PREFIX_TBL."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[2],0,4))."', comment='".addslashes($m[3])."' WHERE id='".$i."'";
             $sql->Update($q);
         }
         else if (preg_match("/^([A-Za-z]{4})\s*-\s*([A-Za-z]{4})$/",$t,$m))
         {
             $ret["data"].= "  => 3 ".$m[1]."**".$m[2]."\n";
-            $q="UPDATE ".$MyOpt["tbl"]."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[2],0,4))."', comment='' WHERE id='".$i."'";
+            $q="UPDATE ".PREFIX_TBL."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[2],0,4))."', comment='' WHERE id='".$i."'";
             $sql->Update($q);
         }
 		else if (preg_match("/(?:^|[\s-])([A-Z]{4})(?=$|[\s-]|$)/",$t,$m))
@@ -45,7 +45,7 @@
 			$c=preg_replace("/[\s_]*-/","",$c);
 
 			$ret["data"].= "  => 4 ".$m[1]."**".$m[1].": ".$c."\n";
-			$q="UPDATE ".$MyOpt["tbl"]."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[1],0,4))."', comment='".addslashes($c)."' WHERE id='".$i."'";
+			$q="UPDATE ".PREFIX_TBL."_flight SET field_from='".strtoupper(substr($m[1],0,4))."', field_to='".strtoupper(substr($m[1],0,4))."', comment='".addslashes($c)."' WHERE id='".$i."'";
 			$sql->Update($q);
 		}
 	}

@@ -60,7 +60,7 @@ $id=5;
 		SUM(nb_ifr) AS nb_ifr,
 		SUM(nb_att) AS nb_att,
 		SUM(nb_amerr) AS nb_amerr
-		FROM ".$MyOpt["tbl"]."_flight
+		FROM ".PREFIX_TBL."_flight
 		WHERE uid=$id";
 	$res=$sql->QueryRow($q);
 
@@ -128,7 +128,7 @@ $id=5;
 		SUM(nb_ifr) AS nb_ifr,
 		SUM(nb_att) AS nb_att,
 		SUM(nb_amerr) AS nb_amerr
-		FROM ".$MyOpt["tbl"]."_flight WHERE uid=$id GROUP BY YEAR(dte_flight)";
+		FROM ".PREFIX_TBL."_flight WHERE uid=$id GROUP BY YEAR(dte_flight)";
 	$sql->Query($q);
 	
 	$tabValeur=array();

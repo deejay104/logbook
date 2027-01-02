@@ -76,7 +76,7 @@ class plane_class extends objet_core
 			SUM(nb_ifr) AS nb_ifr,
 			SUM(nb_att) AS nb_att,
 			SUM(nb_amerr) AS nb_amerr
-			FROM ".$MyOpt["tbl"]."_flight
+			FROM ".PREFIX_TBL."_flight
 			WHERE uid='".$gl_uid."' AND callsign='".$this->data["callsign"]."'";
 		$res=$sql->QueryRow($q);
 		
@@ -90,7 +90,7 @@ class plane_class extends objet_core
 		$q="SELECT
 			SUM(nb_att) AS nb_att,
 			SUM(nb_amerr) AS nb_amerr
-			FROM ".$MyOpt["tbl"]."_flight
+			FROM ".PREFIX_TBL."_flight
 			WHERE uid='".$gl_uid."' AND callsign='".$this->data["callsign"]."'";
 		$res=$sql->QueryRow($q);
 		

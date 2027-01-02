@@ -30,7 +30,7 @@
 	echo "MyDir: '".$mydir."'\n";
 	chdir($mydir);
 
-// ---- Défini les variables globales
+// ---- Dï¿½fini les variables globales
 	$prof="";
 	$gl_mode="batch";
 	
@@ -45,26 +45,26 @@
   	require ("config/config.inc.php");
 	require ("config/variables.inc.php");
 
-// ---- Charge le numéro de version
+// ---- Charge le numï¿½ro de version
 	require ("version.php");
 
 // ---- Charge les class
 	require ("class/user.inc.php");
 
-// ---- Se connecte à la base MySQL
+// ---- Se connecte ï¿½ la base MySQL
 	require ("class/mysql.inc.php");
 
 	$sql = new mysql_class($mysqluser, $mysqlpassword, $hostname, $db);
 	$sql_cron = new mysql_class($mysqluser, $mysqlpassword, $hostname, $db);
 
-// ---- Défini l'utilisateur d'execution du batch
+// ---- Dï¿½fini l'utilisateur d'execution du batch
 	if ((!is_numeric($MyOpt["uid_system"])) || ($MyOpt["uid_system"]==0))
-	  { FatalError("Compte systeme introuvable","Le compte systeme n'est pas défini."); }
+	  { FatalError("Compte systeme introuvable","Le compte systeme n'est pas dï¿½fini."); }
 
 	$gl_uid=$MyOpt["uid_system"];
 	$uid=$gl_uid;
 
-// ---- Timezone d'exécution
+// ---- Timezone d'exï¿½cution
 	if ($MyOpt["timezone"]!="")
 	  { date_default_timezone_set($MyOpt["timezone"]); }
 	
@@ -77,8 +77,8 @@
 
 	$module="modules";
 
-// ---- Execute les taches planifiées
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_cron WHERE actif='oui' AND (nextrun<='".now()."' OR nextrun IS NULL)";
+// ---- Execute les taches planifiï¿½es
+	$query="SELECT * FROM ".PREFIX_TBL."_cron WHERE actif='oui' AND (nextrun<='".now()."' OR nextrun IS NULL)";
 	$sql_cron->Query($query);
 
 	for($gl_cron_i=0; $gl_cron_i<$sql_cron->rows; $gl_cron_i++)
@@ -97,12 +97,12 @@
 		echo $gl_myprint_txt;
 		echo "-----------------------------\n\n";
 
-		$q="UPDATE ".$MyOpt["tbl"]."_cron SET lastrun='".now()."', nextrun='".date("Y-m-d H:i:s",time()+$sql_cron->data["schedule"]*60)."', txtretour='".$gl_res."', txtlog='".addslashes($gl_myprint_txt)."' WHERE id='".$sql_cron->data["id"]."'";
+		$q="UPDATE ".PREFIX_TBL."_cron SET lastrun='".now()."', nextrun='".date("Y-m-d H:i:s",time()+$sql_cron->data["schedule"]*60)."', txtretour='".$gl_res."', txtlog='".addslashes($gl_myprint_txt)."' WHERE id='".$sql_cron->data["id"]."'";
 		$sql->Update($q);
 		
 	}
 
-// ---- Ferme la connexion à la base de données	
+// ---- Ferme la connexion ï¿½ la base de donnï¿½es	
  	$sql->closedb();
 
 ?>

@@ -6,7 +6,7 @@
 // ---- 
 	$result=array();
 
-	$query="SELECT callsign FROM ".$MyOpt["tbl"]."_plane WHERE callsign LIKE '%".$_REQUEST["term"]."%' AND uid='".$gl_uid."' LIMIT 0,10";
+	$query="SELECT callsign FROM ".PREFIX_TBL."_plane WHERE callsign LIKE '%".$_REQUEST["term"]."%' AND uid='".$gl_uid."' LIMIT 0,10";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{

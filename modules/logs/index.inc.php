@@ -43,7 +43,7 @@
 // ---- Show pages
 	$p=checkVar("p","numeric",0,-1);
 
-	$query = "SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_flight WHERE uid=$id";
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_flight WHERE uid=$id";
 	$res=$sql->QueryRow($query);
 	$nbtot=$res["nb"];
 	
@@ -64,7 +64,7 @@
 		$p=$pp;
 	}
 
-	$query = "SELECT id,dte_flight FROM ".$MyOpt["tbl"]."_flight WHERE uid=$id ORDER BY dte_flight,id LIMIT $p,1";
+	$query = "SELECT id,dte_flight FROM ".PREFIX_TBL."_flight WHERE uid=$id ORDER BY dte_flight,id LIMIT $p,1";
 	$resid=$sql->QueryRow($query);
 
 	$query = "SELECT SUM(member_day) AS member_day, SUM(member_night) AS member_night, ";
@@ -73,7 +73,7 @@
 	$query.= "SUM(instru_double) AS instru_double, SUM(instru_pilote) AS instru_pilote, ";
 	$query.= "SUM(time_simu) AS tot_simu, ";
 	$query.= "SUM(nb_ifr) AS tot_nbifr ";
-	$query.= "FROM ".$MyOpt["tbl"]."_flight ";
+	$query.= "FROM ".PREFIX_TBL."_flight ";
 	$query.= "WHERE uid='".$id."' AND dte_flight<'".$resid["dte_flight"]."'";
 	$res=$sql->QueryRow($query);
 
@@ -83,7 +83,7 @@
 	$query.= "SUM(instru_double) AS instru_double, SUM(instru_pilote) AS instru_pilote, ";
 	$query.= "SUM(time_simu) AS tot_simu, ";
 	$query.= "SUM(nb_ifr) AS tot_nbifr ";
-	$query.= "FROM ".$MyOpt["tbl"]."_flight ";
+	$query.= "FROM ".PREFIX_TBL."_flight ";
 	$query.= "WHERE uid='".$id."' AND dte_flight='".$resid["dte_flight"]."' AND id<".$resid["id"];
 	$res2=$sql->QueryRow($query);
 
@@ -133,8 +133,8 @@
 	$tmpl_x->assign("report_simu",($tabTotal["time_simu"]>0) ? AffTemps($tabTotal["time_simu"],"no") : "&nbsp;");
 	$tmpl_x->assign("report_nb_ifr",($tabTotal["nb_ifr"]>0) ? $tabTotal["nb_ifr"] : "&nbsp;");
 	
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_flight AS flight ";
-	// $query.="LEFT JOIN ".$MyOpt["tbl"]."_plane AS plane ON flight.callsign=plane.callsign ";
+	$query = "SELECT * FROM ".PREFIX_TBL."_flight AS flight ";
+	// $query.="LEFT JOIN ".PREFIX_TBL."_plane AS plane ON flight.callsign=plane.callsign ";
 	$query.="WHERE flight.uid='".$id."' ";
 	$query.="ORDER BY flight.dte_flight,flight.id LIMIT $p,14";
 	$sql->Query($query);
